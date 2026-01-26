@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuyu Ikirezi Amathia Florentine | Portfolio</title>
+
+<style>
+:root{
+  --primary:#2f2147;
+  --secondary:#60516d;
+  --accent:#38666d;
+  --dark:#0f172a;
+  --light:#485d72;
+  --card:#717f79;
+}
+
+body.dark{
+
+    color: white;
+  --light:#020617;
+  --dark:#101725;
+  --card:#020617;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(167,139,250,.18), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(34,211,238,.15), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(99,102,241,.15), transparent 45%),
+    linear-gradient(180deg,#020617,#020617);
+}
+
+body.dark header{
+  background:linear-gradient(135deg,#4c4c4d,#1c1b34);
+}
+
+body.dark .card{
+  background:linear-gradient(180deg,#020617,#020617);
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+body.dark h2{
+  color:#9793a4;
+}
+
+body.dark .skills li{
+  background:linear-gradient(135deg,#1e1b4b,#0f172a);
+  color:#e5e7eb;
+}
+
+body.dark .social a{
+  color:#f7f8f5;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma;}
+
+body{
+  background:
+    radial-gradient(circle at 20% 20%, rgba(109,40,217,.25), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(34,211,238,.25), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(147,51,234,.25), transparent 40%),
+    linear-gradient(180deg,#8c8b89,#19250a);
+  color:var(--dark);
+  transition:.4s;
+  min-height:100vh;
+}
+
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:1.5rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:1.6rem;
+}
+
+.logo-circle{
+  width:48px;height:48px;
+  background:white;
+  color:var(--primary);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+}
+
+nav a{
+  color:white;
+  margin-left:1.5rem;
+  text-decoration:none;
+}
+
+nav button{
+  margin-left:1rem;
+  border:none;
+  padding:.4rem .8rem;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:4rem 3rem;
+  gap:2rem;
+}
+
+.profile-pic{
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid transparent;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(135deg,var(--primary),var(--accent)) border-box;
+  box-shadow:0 25px 50px rgba(0,0,0,.3);
+}
+
+.hero h1{font-size:2.5rem;}
+.hero p{margin:1rem 0;color:#475569;}
+
+.btn{
+  display:inline-block;
+  padding:.8rem 1.6rem;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn:hover{transform:scale(1.08);}
+
+/* SOCIAL */
+.social a{
+  display:inline-block;
+  margin-right:1rem;
+  color:var(--primary);
+  font-weight:600;
+}
+
+/* SECTIONS */
+section{
+  padding:3rem;
+}
+
+.card{
+  background:var(--card);
+  border-radius:22px;
+  padding:2.5rem;
+  margin-bottom:2rem;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  transform:translateY(40px);
+  opacity:0;
+  transition:.8s;
+}
+
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+h2{
+  margin-bottom:1.5rem;
+  color:var(--primary);
+}
+
+/* ABOUT */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:2rem;
+  align-items:center;
+}
+
+.about-grid img{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+/* SKILLS */
+.skills ul{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+  list-style:none;
+}
+
+.skills li{
+  background:linear-gradient(135deg,#ede9fe,#e0f2fe);
+  padding:1rem;
+  border-radius:12px;
+  font-weight:600;
+}
+
+/* PROJECTS */
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.5rem;
+}
+
+.project-grid img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* CONTACT */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:2rem;
+}
+
+.contact-grid form{
+  background:linear-gradient(135deg,#f5f3ff,#eef2ff);
+  padding:2rem;
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,.15);
+  display:grid;
+  gap:1rem;
+}
+
+body.dark .contact-grid form{
+  background:linear-gradient(135deg,#020617,#020617);
+}
+input,textarea{
+  padding:1rem;
+  border-radius:14px;
+  border:1px solid #cbd5e1;
+  font-size:1rem;
+  transition:.3s;
+}
+
+input:focus,textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(109,40,217,.25);
+}
+
+body.dark input,
+body.dark textarea{
+  background:#020617;
+  color:#e5e7eb;
+  border:1px solid #334155;
+}
+
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:1.5rem;
+}
+
+@media(max-width:768px){
+  .hero,.about-grid,.contact-grid{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-circle">N</div> NIFA
+  </div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button onclick="toggleDark()">🌙</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Nuyu Ikirezi Amathia Florentine</h1>
+    <p>Software Engineer building secure, scalable and modern digital systems.</p>
+    <a class="btn" href="CV_Nuyu_Ikirezi_Amathia_Florentine.pdf" download>Download CV</a>
+    <div class="social">
+      <a href="https://github.com/NuyuIkirezi" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nuyu-ikirezi-amathia-florentine" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <img src="1.jpeg" class="profile-pic">
+</section>
+
+<section id="about" class="card">
+  <h2>About Me</h2>
+  <div class="about-grid">
+    <img src="1.jpeg">
+    <p>I am a software engineering student at Adventist University of Central Africa (AUCA), focused on building secure, scalable, and user-friendly digital systems using modern technologies..I am a dedicated software engineer with strong experience in web systems, databases, and enterprise applications, focused on delivering impactful and reliable solutions.</p>
+  </div>
+</section>
+
+<section id="skills" class="card skills">
+  <h2>Skills</h2>
+  <ul>
+    <li>HTML, CSS, JavaScript</li>
+    <li>PHP & MySQL</li>
+    <li>Java & OOP</li>
+    <li>Oracle & PL/SQL</li>
+    <li>SDLC & Agile</li>
+    <li>Git & Version Control</li>
+  </ul>
+</section>
+
+<section id="projects" class="card">
+  <h2>Projects</h2>
+  <div class="project-grid">
+    <div><img src="project1.jpg"><strong>Student Registration System</strong></div>
+    <div><img src="project2.jpg"><strong>Border Taxation System</strong></div>
+    <div><img src="project3.jpg"><strong>Women Safety Monitoring System</strong></div>
+  </div>
+</section>
+
+<section id="contact" class="card">
+  <h2>Contact</h2>
+  <div class="contact-grid">
+    <div>
+      <p><strong>Email:</strong> nuyuikirezi@gmail.com</p>
+      <p><strong>GitHub:</strong> github.com/NuyuIkirezi</p>
+      <p><strong>LinkedIn:</strong> View Profile</p>
+    </div>
+   <form onsubmit="saveMessage(event)">
+  <input id="name" placeholder="Full Name" required>
+  <input id="email" type="email" placeholder="Email Address" required>
+  <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+  <button class="btn">Send Message</button>
+</form>
+
+  </div>
+</section>
+
+<footer>
+© 2026 Nuyu Ikirezi Amathia Florentine | NIFA
+</footer>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+function saveMessage(e){
+  e.preventDefault();
+  let data="Name,Email,Message\n"+`${name.value},${email.value},${message.value}`;
+  const blob=new Blob([data],{type:"text/csv"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="contact_messages.csv";
+  a.click();
+  e.target.reset();
+  alert("Message saved successfully");
+}
+
+/* Scroll animation */
+const cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+  cards.forEach(c=>{
+    if(c.getBoundingClientRect().top<window.innerHeight-100){
+      c.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
